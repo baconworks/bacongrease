@@ -38,6 +38,7 @@ body {
 
   // sitewide type from the token scale
   font-family: var(--font-body);
+  font-synthesis: none;            // never a browser-faked bold or slanted roman: a weight or italic the font lacks is not drawn
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
 }
