@@ -45,6 +45,7 @@ body {
 // text-wrapping (Elements of Typographic Style): balance headings so they don't leave orphans,
 // and let body copy avoid short last lines. Progressive — ignored where unsupported.
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
   text-wrap: balance;
   line-height: var(--line-height-tight);
 }
