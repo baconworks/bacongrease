@@ -98,6 +98,7 @@
   // font families (host app provides the actual faces; see _typography.scss)
   --font-body: #{variables.$font-copy};
   --font-heading: #{variables.$font-header};
+  --font-prose: var(--font-body);        // running text; a host app may name a text face for it
   // monospace — for tabular figures (amounts, box office, dates in tables); pair with the
   // `.tabular-nums` utility so columns of numbers align.
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', monospace;
