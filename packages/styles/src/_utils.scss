@@ -27,7 +27,7 @@
 // Tabular figures — equal-width digits so columns of numbers line up (amounts, box office, dates).
 // Pair with --font-mono where a fully monospaced treatment is wanted.
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;   // lining named too: a face whose default is old-style may have no tabular old-style set
   font-feature-settings: 'tnum' 1;
 }
 
