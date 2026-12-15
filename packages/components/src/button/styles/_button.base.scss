@@ -197,9 +197,35 @@
   }
 
   // TEXT AND TEXT WITH OUTLINES STYLES
+  // TEXT MODE is a word that acts — no chrome, so no padding or minimum width either: it sits in a line of text and
+  // takes that line's size, and the word itself is the target. Disabled reads as muted rather than faded.
+  &--text {
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    border-radius: 0;
+
+    &:disabled {
+      color: var(--muted);
+      opacity: 1;
+    }
+  }
+
+  // The primary text button is a CLICKABLE WORD, coloured as every link and text action is: --link, deepening to
+  // --link-hover — theme tokens, so it follows a theme switch. It used to read the palette's compiled primary,
+  // which no theme could change.
   &--primary.button--text,
   &--primary.button--text.button--outline {
-    @include buttonMixins.setButtonTextStyles(buttonVariables.$button-color-primary);
+    color: var(--link);
+    background: none;
+    border: none;
+    transition: color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function;
+
+    &:hover:not(:disabled) {
+      color: var(--link-hover);
+      background: none;
+      border: none;
+    }
   }
 
   &--secondary.button--text,

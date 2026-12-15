@@ -114,3 +114,9 @@ tags: [decision]
   the modal's React tree, that the root element is now locked in as the backdrop, and that
   the package has no test runner to guard it. Drops `modalRef`; keeps the drag-select
   protection unchanged.
+- **[0007 — A clickable word has its own colour, and the text button is one](./0007-a-clickable-word-has-its-own-colour.md):**
+  In the context of the dogfooding app dropping link underlines for colour (Bringhurst), facing `--accent`
+  failing WCAG 1.4.3 on white and 1.4.1 against dark-theme text, and a `text` Button that ignored the
+  theme and carried button padding, we decided on `--link`/`--link-hover` tokens per theme, measured to
+  pass both, and a text mode with no padding that reads them, to achieve one theme-aware clickable-word
+  colour, accepting a narrow dark-theme band that must be measured again whenever the surface or text moves.

@@ -10,18 +10,18 @@
 // from the bare `a` reset so navigable fields read as clearly clickable. Uses the
 // semantic accent token, so it follows the theme and any app override.
 .text-link {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: none;          // colour says it can be clicked, not an underline (Bringhurst: underlining is a typewriter habit)
   font-weight: 500;
   cursor: pointer;
   transition: color 120ms ease;
 
   &:hover {
-    color: var(--accent-hover);
+    color: var(--link-hover);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }

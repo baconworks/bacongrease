@@ -170,6 +170,11 @@
   --accent: var(--color-primary);
   --accent-hover: var(--color-primary-300);
   --accent-contrast: var(--color-white);
+  // A WORD YOU CAN CLICK (a link, a text action) is told apart by colour alone, so its colour must contrast 4.5:1
+  // with the page (WCAG 1.4.3) AND 3:1 with the text around it (WCAG 1.4.1). --accent is 3.93:1 on white; this is
+  // 4.64:1 on white and 4.12:1 against --foreground. Hover darkens.
+  --link: var(--color-primary-400);
+  --link-hover: var(--color-primary-500);
   --danger: var(--color-danger);
   --success: var(--color-success);
   --warning: var(--color-warning);
@@ -191,6 +196,11 @@
   --accent: var(--color-primary-200);
   --accent-hover: var(--color-primary-100);
   --accent-contrast: var(--color-greyscale-1100);
+  // A word you can click (see theme-light). --accent here is 1.86:1 against --foreground, too close to the text it
+  // sits in to be told apart. No step of the primary scale passes both tests on this background, so the step is
+  // stated: 3.20:1 against --foreground, 5.33:1 on --background, 4.59:1 on --surface. Hover lightens.
+  --link: oklch(62% 0.15 243);
+  --link-hover: var(--color-primary-300);
   // status colours lift to a lighter shade so they read on the dark surface
   --danger: var(--color-danger-300);
   --success: var(--color-success-300);
