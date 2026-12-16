@@ -23,15 +23,21 @@ $_function: buttonVariables.$button-transition-function;
   // sizing
   min-width: buttonVariables.$button-min-width;
 
-  // spacing
-  padding: buttonVariables.$button-padding;
+  // spacing — two custom properties, so a size option sets them (and the border width) and the outline style below still takes its border out
+  // of whichever padding the button has.
+  --button-padding-block: #{buttonVariables.$button-padding};
+  --button-padding-inline: #{buttonVariables.$button-padding};
+  --button-border-width: #{buttonVariables.$button-border-width};
+  padding: var(--button-padding-block) var(--button-padding-inline);
 
   // border
   border: buttonVariables.$button-border;
   border-radius: buttonVariables.$button-border-radius;
 
-  // type
+  // type — a size from the type scale. Left unset, a button took the browser's own button size (13.33px), the one piece
+  // of type on a page no token reached.
   font-family: inherit;
+  font-size: var(--font-size-sm);
   font-weight: inherit;
 
   // color — the solid button. Sass timings, not var() tokens: a var() timing in this transition did not apply and the
@@ -135,6 +141,15 @@ $_function: buttonVariables.$button-transition-function;
     );
   }
 
+  // SMALL — the quiet weight: a word in a thin frame, for the acts at the foot of a dialog, where the loudest thing should
+  // stay the content (the owner, 2026-09-16). Every variant and style works at this size.
+  &--small {
+    --button-padding-block: #{buttonVariables.$button-padding-small-block};
+    --button-padding-inline: #{buttonVariables.$button-padding-small-inline};
+    --button-border-width: #{buttonVariables.$button-border-width-small};
+    border-radius: buttonVariables.$button-border-radius-small;
+  }
+
   // CIRCLE STYLES
   &--circle {
     @include globalMixins.circle;
@@ -167,7 +182,7 @@ $_function: buttonVariables.$button-transition-function;
 
   // OUTLINE STYLES — the button's text colour as its text and its border, no fill.
   &--outline {
-    $border-width: buttonVariables.$button-border-width;
+    $border-width: var(--button-border-width);
     background: none;
     color: var(--button-text);
     border: $border-width solid var(--button-text);
@@ -176,7 +191,7 @@ $_function: buttonVariables.$button-transition-function;
     // padding instead, so an outline is a change of look and never a change of size. (Bootstrap reserves a
     // transparent border on every button for the same reason; taking it from the padding keeps the filled
     // buttons, which are the common case, at exactly the size they already are.)
-    padding: calc(#{buttonVariables.$button-padding} - #{$border-width});
+    padding: calc(var(--button-padding-block) - #{$border-width}) calc(var(--button-padding-inline) - #{$border-width});
 
     &:hover:not(:disabled) {
       // The BACKGROUND stays out of it by design: an outline button is its outline and its text.
