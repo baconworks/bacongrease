@@ -28,15 +28,14 @@ primitives — button, dropdown, hamburger, icon, linear-gradient, link, modal, 
 spinner, plus the `cleanClasses` util). Storybook is the dev/dogfooding environment. Extracted from
 the ac-booking app; being generically re-proven.
 
-**Latest (2026-12-15, branch `headings-use-the-heading-font`, awaiting his review) — every Button variant reads the
-theme, and danger, warning, success and info exist.** His ruling: variants are purpose as well as brand — keep the three
+**Latest (2026-12-16, branch `headings-use-the-heading-font`, approved on screen and shipped to main) — every Button variant reads the
+theme, and danger, warning, success and info exist (ADR-0008).** His ruling: variants are purpose as well as brand — keep the three
 brand families (a tenant sets them later), add the four with a meaning, greyscale is the neutral act, and gradients
 follow the theme too. Each family has `--<family>`, `--<family>-hover`, `--<family>-contrast` in both themes (primary
 keeps `--accent`/`--link`); gradients are six theme stops each, `--gradient-<family>-1…6`, read by the CSS gradient and
 the icon's SVG gradient alike (the greyscale icon gradient works now). The Button is one rule set fed by six
 `--button-*` properties a variant sets. Light-theme status roles moved from the 400 to the 500 shade: the 400 was
-3.4–4.0:1 as text and under white text. **ADR-0008 is written after he has seen it** — the code comments already
-name it.
+3.4–4.0:1 as text and under white text. ADR-0008 records it. Next, from the app: its 72 hand-built text actions move onto the `text` Button (same look, a markup sweep).
 
 **Before — the greyscale `Button` follows the theme** (ADR-0003, migrated on intake; a fix, so no ADR). Its three
 variants — solid, outline, text — read the palette's pure black, which a dark theme never changes, so on a dark page

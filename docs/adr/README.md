@@ -120,3 +120,9 @@ tags: [decision]
   theme and carried button padding, we decided on `--link`/`--link-hover` tokens per theme, measured to
   pass both, and a text mode with no padding that reads them, to achieve one theme-aware clickable-word
   colour, accepting a narrow dark-theme band that must be measured again whenever the surface or text moves.
+- **[0008 — A Button variant is a theme role, and some carry a meaning](./0008-a-button-variant-is-a-theme-role.md):**
+  In the context of a destructive button hand-built in three reds by the dogfooding app, and Button variants that read
+  compiled colours a theme could not reach, facing status shades that fail 4.5:1 as text, we decided that every variant
+  is a family's theme roles (brand: primary, secondary, tertiary; neutral: greyscale; meaning: success, info, warning,
+  danger) with gradients as theme stops and the light status roles on the 500 shade, to achieve one theme-aware set of
+  buttons, accepting that a new family needs its roles in both themes before it works.

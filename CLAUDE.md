@@ -296,11 +296,10 @@ both green, committed on `main`):
   Palette moved to **OKLCH**; a **system/status** color family added (success/warning/
   danger/info); the client-named `ac` family renamed to `custom`; superseded
   `*Transparent` families removed (use `color-mix`). Consumed by `sales-platform/web`.
-- ✅ **Button primary and greyscale variants migrated to tokens** (incremental audit-on-intake) —
-  primary themes via `--accent`/`--accent-contrast`; greyscale (solid, outline, text) is
-  `--foreground`, the solid one with `--background` as its text; each hover a `color-mix`.
-  Secondary, tertiary, the gradients and Microsoft still read the palette and migrate as
-  they're adopted.
+- ✅ **Every Button variant reads the theme (ADR-0008)** — brand (primary, secondary, tertiary),
+  neutral (greyscale: `--foreground`), meaning (success, info, warning, danger); each family's
+  `--<family>`/`-hover`/`-contrast` roles and six gradient stops in both themes. Microsoft keeps
+  its own colours.
 
 **Not done yet — likely next steps, roughly in priority order:**
 
