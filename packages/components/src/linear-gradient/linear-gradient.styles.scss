@@ -13,6 +13,16 @@
   @include globalMixins.generateColorClasses('stop-color', stop-color, tertiary);
   @include globalMixins.generateColorClasses('stop-color', stop-color, greyscale, 1200);
 
+  // The theme's gradient stops (styles/_tokens), one class per stop of each family — what a Button's icon reads, so it
+  // matches its button in either theme.
+  @each $family in (primary, secondary, tertiary, greyscale, success, info, warning, danger) {
+    @for $stop from 1 through 6 {
+      .stop-color-gradient-#{ $family }-#{ $stop } {
+        stop-color: var(--gradient-#{ $family }-#{ $stop });
+      }
+    }
+  }
+
   stop {
     transition: stop-color globalVariables.$transition-timing-default globalVariables.$transition-function-default;
   }

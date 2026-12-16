@@ -1,5 +1,4 @@
 @use 'variables' as globalVariables;
-@use 'functions' as globalFunctions;
 
 // BUTTON INTERFACE
 // animation
@@ -11,12 +10,9 @@ $button-border: none;
 $button-border-width: 2px;
 $button-border-radius: 1rem;
 
-// colors
-$button-color-black: globalFunctions.getColor(greyscale, 1200);
-$button-text-color: globalFunctions.getColor(white, default);
-$button-color-primary: globalFunctions.getColor(primary, 400);
-$button-color-secondary: globalFunctions.getColor(secondary, 400);
-$button-color-tertiary: globalFunctions.getColor(tertiary, 400);
+// colors — every variant but primary, greyscale and the Microsoft pair reads its family's theme roles, `--<family>`,
+// `--<family>-hover` and `--<family>-contrast` (styles/_tokens), so this list is the whole of what adding one takes.
+$button-themed-variants: (secondary, tertiary, success, warning, danger, info);
 
 // Microsoft login button colors / fonts
 $button-color-microsoft-bg-dark: #2F2F2F;
@@ -26,12 +22,6 @@ $button-color-microsoft-text-dark: #5E5E5E;
 $button-color-microsoft-outline-light: #8C8C8C;
 $button-font-family-microsoft: 'Segoe UI', sans-serif;
 $button-font-weight-microsoft: 600;
-
-// gradients
-$button-gradient-primary-linear: globalVariables.$gradient-primary-linear;
-$button-gradient-secondary-linear: globalVariables.$gradient-secondary-linear;
-$button-gradient-tertiary-linear: globalVariables.$gradient-tertiary-linear;
-$button-gradient-greyscale-linear: globalVariables.$gradient-greyscale-linear;
 
 // shadows — the elevation token (same layered shadow, now theme-overridable)
 $button-shadow: var(--shadow-md);

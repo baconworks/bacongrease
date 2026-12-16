@@ -36,6 +36,10 @@ export const Variants: Story = {
       <Button label="Secondary" variant="secondary" />
       <Button label="Tertiary" variant="tertiary" />
       <Button label="Greyscale" variant="greyscale" />
+      <Button label="Success" variant="success" />
+      <Button label="Info" variant="info" />
+      <Button label="Warning" variant="warning" />
+      <Button label="Danger" variant="danger" />
     </div>
   ),
 };

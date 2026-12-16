@@ -213,10 +213,9 @@ These changed vs. the source app during extraction:
 - `cleanClasses` was copied from the app's `global.helpers` into
   `components/src/utils/clean-classes.ts`.
 
-Known latent quirk carried over faithfully: the greyscale button-icon gradient
-references `stop-color-grey-*` classes, but linear-gradient generates
-`stop-color-greyscale-*`. Primary/secondary/tertiary gradients work; greyscale
-icon gradient is a pre-existing no-op. Left as-is intentionally.
+The greyscale button-icon gradient used to be a no-op (it named `stop-color-grey-*`
+classes that were never generated). Every icon gradient now reads the theme's
+gradient stops, greyscale included (ADR-0008).
 
 ## Config notes
 

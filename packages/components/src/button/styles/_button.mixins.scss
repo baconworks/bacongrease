@@ -1,28 +1,27 @@
-@use 'sass:color';
 @use './button.variables' as buttonVariables;
-@use 'variables' as globalVariables;
 @use 'mixins' as globalMixins;
 
 // BUTTON HELPERS
+
 /**
-  * Sets the default text and background colors for the base button variant.
-  * The button increases it's lightness on hover.
+  * What a variant is: the colours every style of the button reads. The solid button is `$fill` with `$onFill` text,
+  * `$fillHover` on hover; the outline and the text button are `$text`, `$textHover` on hover; the gradient options use
+  * `$gradient`. A variant sets these and nothing else, so one set of rules styles all of them (button.base).
 */
-@mixin setButtonVariant(
-  $fontFamily: inherit,
-  $fontWeight: inherit,
-  $color: buttonVariables.$button-text-color,
-  $backgroundColor
+@mixin setButtonColours(
+  $fill,
+  $fillHover,
+  $onFill,
+  $text,
+  $textHover,
+  $gradient
 ) {
-  @include globalMixins.setColors($color, $backgroundColor);
-  @include globalMixins.hoverScaleColorLightness(
-    $color,
-    $backgroundColor,
-    $transitionTiming: buttonVariables.$button-transition-timing,
-    $transitionFunction: buttonVariables.$button-transition-function
-  );
-  font-family: $fontFamily;
-  font-weight: $fontWeight;
+  --button-fill: #{$fill};
+  --button-fill-hover: #{$fillHover};
+  --button-on-fill: #{$onFill};
+  --button-text: #{$text};
+  --button-text-hover: #{$textHover};
+  --button-gradient: #{$gradient};
 }
 
 /**
@@ -39,58 +38,6 @@
     $transitionTiming: $transitionTiming,
     $transitionFunction: $transitionFunction
   );
-}
-
-/**
-  * Creates an outline/ghost button with matched text and border color.
-  * The text and border color increases in lightness on hover.
-*/
-@mixin setButtonOutlineStyles(
-  $color,
-  $borderWidth: buttonVariables.$button-border-width,
-  $borderStyle: solid,
-  $transitionTiming: buttonVariables.$button-transition-timing,
-  $transitionFunction: buttonVariables.$button-transition-function,
-  // The colour on hover — by default the colour lightened at compile time. A colour given as a CSS variable cannot be
-  // lightened by `color.scale`, so it passes its own (`color-mix`), as the greyscale outline does.
-  $hoverColor: null
-) {
-  $hover: if($hoverColor, $hoverColor, color.scale($color: $color, $lightness: globalVariables.$color-scale-lightness-md));
-  background: none;
-  border: $borderWidth $borderStyle $color;
-  color: $color;
-  // The base button has no border, so drawing one here would make an outlined button TALLER and WIDER than
-  // a filled one — 39px against 35px where the two sit side by side in a row. The border is taken out of the
-  // padding instead, so an outline is a change of look and never a change of size. (Bootstrap reserves a
-  // transparent border on every button for the same reason; taking it from the padding keeps the filled
-  // buttons, which are the common case, at exactly the size they already are.)
-  padding: calc(#{buttonVariables.$button-padding} - #{$borderWidth});
-  transition: color $transitionTiming $transitionFunction,
-              border $transitionTiming $transitionFunction;
-
-  &:hover:not(:disabled) {
-    // The BACKGROUND stays out of it by design: an outline button is its outline and its text, and those
-    // are what lighten on hover.
-    background: none;
-    color: $hover;
-    border: $borderWidth $borderStyle $hover;
-  }
-}
-
-/**
-  * Creates a text-only button that increases it's lightness on hover.
-*/
-@mixin setButtonTextStyles($color) {
-  color: $color;
-  background: none;
-  border: none;
-
-  &:hover:not(:disabled) {
-    background: none;
-    border: none;
-  }
-
-  @include globalMixins.hoverScaleColorLightness($color, $backgroundColor: transparent);
 }
 
 /**
@@ -130,8 +77,12 @@
   $transitionTiming: buttonVariables.$button-transition-timing,
   $transitionFunction: buttonVariables.$button-transition-function
 ) {
-  // sets color and border to transparent, allowing background gradient to show through
-  @include setButtonOutlineStyles($color: transparent);
+  // the outline's own border and text go transparent, letting the gradient below show through
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    border-color: transparent;
+  }
 
   // creates the animated gradient text
   @include setButtonGradientTextStyles($gradient, $transitionTiming, $transitionFunction);

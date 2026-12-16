@@ -40,7 +40,7 @@
 
 // set background to themed gradients
 .bg-gradient-greyscale {
-  background: variables.$gradient-greyscale-linear;
+  background: var(--gradient-greyscale);
 }
 
 .bg-gradient-blue-to-purple {
