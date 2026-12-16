@@ -21,26 +21,8 @@ $color-scale-lightness-md: 40%;
 // linear gradients
 $gradient-angle: 115deg;
 
-$gradient-primary-linear: functions.createGradientFromColorMap(
-  $gradient-angle,
-  primary
-);
-
-$gradient-secondary-linear: functions.createGradientFromColorMap(
-  $gradient-angle,
-  secondary
-);
-
-$gradient-tertiary-linear: functions.createGradientFromColorMap(
-  $gradient-angle,
-  tertiary
-);
-
-$gradient-greyscale-linear: functions.createGradientFromColorMap(
-  $gradient-angle,
-  greyscale,
-  $endColor: 1200
-);
+// The themed gradients, one per colour family, are theme roles now,
+// `--gradient-<family>` in _tokens: a compiled value could not follow a dark theme or a tenant's palette.
 
 // anonymous gradients
 $gradient-anonymous-blue-to-purple: linear-gradient(

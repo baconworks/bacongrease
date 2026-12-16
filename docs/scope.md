@@ -26,11 +26,6 @@ the README's "Not built yet" (things we *intend* to build): these are choices
 
 ## Not fixing (known, intentional)
 
-- **Greyscale button-icon gradient no-op** — the icon gradient references
-  `stop-color-grey-*` but linear-gradient emits `stop-color-greyscale-*`. A
-  faithful carry-over of a pre-existing app bug; primary/secondary/tertiary work.
-  Low value, left as-is until someone needs the greyscale icon gradient.
-
 ## Not now (tooling)
 
 - **CI** — no GitHub Actions yet; the repo is solo and low-traffic. Verification

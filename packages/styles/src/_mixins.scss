@@ -17,12 +17,13 @@
   * protocol of 6 color tints per color family (except grey, which is 12)
   * @example
   * generateColorClasses('stop-color', 'stop-color', 'primary')
-  * result: '.stop-color-primary-100 { stop-color: [ primary color 100 ]; }'
+  * result: '.stop-color-primary-100 { stop-color: var(--color-primary-100); }'
 */
 @mixin generateColorClasses($className, $property, $colorFamily, $classCount: 6 ) {
   @for $i from 1 through $classCount {
     .#{ $className }-#{ $colorFamily }-#{ $i * 100 } {
-      #{ $property }: functions.getColor($colorFamily, ($i * 100));
+      // The palette token, not the compiled value, so a retuned palette reaches it.
+      #{ $property }: var(--color-#{ $colorFamily }-#{ $i * 100 });
     }
   }
 }

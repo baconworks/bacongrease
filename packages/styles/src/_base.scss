@@ -38,6 +38,7 @@ body {
 
   // sitewide type from the token scale
   font-family: var(--font-body);
+  font-synthesis: none;            // never a browser-faked bold or slanted roman: a weight or italic the font lacks is not drawn
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
 }
@@ -45,6 +46,8 @@ body {
 // text-wrapping (Elements of Typographic Style): balance headings so they don't leave orphans,
 // and let body copy avoid short last lines. Progressive — ignored where unsupported.
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);   // the browser's own heading weight is bold (700), a weight the type scale does not use
   text-wrap: balance;
   line-height: var(--line-height-tight);
 }
@@ -80,4 +83,9 @@ input {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+// The browser sets these bold (700); a strong word or a table head takes the heaviest of the three weights instead.
+b, strong, th {
+  font-weight: var(--font-weight-semibold);
 }

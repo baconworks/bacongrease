@@ -15,6 +15,7 @@
   *
   * Include once at the app top level (via `@use '@bacongrease/styles'`, which emits this at :root).
 */
+@use 'sass:list';
 @use 'sass:map';
 @use './colors';
 @use './functions';
@@ -98,6 +99,7 @@
   // font families (host app provides the actual faces; see _typography.scss)
   --font-body: #{variables.$font-copy};
   --font-heading: #{variables.$font-header};
+  --font-prose: var(--font-body);        // running text; a host app may name a text face for it
   // monospace — for tabular figures (amounts, box office, dates in tables); pair with the
   // `.tabular-nums` utility so columns of numbers align.
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', monospace;
@@ -140,12 +142,6 @@
   --control-height-md: 4rem;
   --control-height-lg: 4.8rem;
 
-  // gradients (computed from the palette; override the whole value to retarget)
-  --gradient-primary: #{variables.$gradient-primary-linear};
-  --gradient-secondary: #{variables.$gradient-secondary-linear};
-  --gradient-tertiary: #{variables.$gradient-tertiary-linear};
-  --gradient-greyscale: #{variables.$gradient-greyscale-linear};
-
   // derived surfaces — computed from semantic roles via color-mix, so they re-resolve per theme:
   // a faint neutral fill (row hovers, chips) and subtle status tints (alert/banner backgrounds).
   --surface-muted: color-mix(in oklch, var(--foreground) 6%, var(--background));
@@ -157,6 +153,57 @@
 }
 
 // --- Tier 2: SEMANTIC roles (flip per theme) ----------------------------------------------------
+
+// THE COLOUR FAMILIES A BUTTON OR A COMPONENT CAN BE: the three brand families and the four that carry a meaning
+// (success, warning, danger, info). Primary's roles are `--accent` and `--link` (below); each of the others is
+// `--<family>` (the fill, and the colour of its text and outline), `--<family>-hover` and `--<family>-contrast` (the
+// text on the fill). Every one points at the palette, so a tenant's own palette — or a theme overriding a role — reaches
+// every component that reads it, in either theme. The shade each theme takes is stated in its map, with the contrast
+// it was measured at.
+@mixin family-roles($shades, $contrast) {
+  @each $family, $pair in $shades {
+    --#{$family}: var(--color-#{$family}-#{list.nth($pair, 1)});
+    --#{$family}-hover: var(--color-#{$family}-#{list.nth($pair, 2)});
+    --#{$family}-contrast: #{$contrast};
+  }
+}
+
+// GRADIENTS ARE THEME ROLES TOO. Each is six stops, `--gradient-<family>-1` … `-6`, and `--gradient-<family>` is those
+// stops at the library's angle. A gradient button shows the second half at rest and slides to the first on hover, so
+// stops 4–6 are its resting colours and 1–3 its hover. A theme states the six stops (the maps below); an icon's SVG
+// gradient reads the same stops, so the icon and its button agree. They used to be compiled from the palette once, so a
+// dark page showed the light theme's gradient and no palette change reached them.
+//
+// A stop is a palette shade (300), `white`, or two of those as a list (100 200): the colour halfway between them.
+$gradient-families: (primary, secondary, tertiary, success, warning, danger, info, greyscale);
+
+@function gradient-stop-colour($family, $stop) {
+  @if list.length($stop) == 2 {
+    @return color-mix(in oklch, #{gradient-stop-colour($family, list.nth($stop, 1))}, #{gradient-stop-colour($family, list.nth($stop, 2))});
+  }
+  @if $stop == white {
+    @return var(--color-white);
+  }
+  @return var(--color-#{$family}-#{$stop});
+}
+
+@mixin gradient-roles($stops, $greyscale-stops) {
+  @each $family in $gradient-families {
+    $family-stops: $stops;
+    @if $family == greyscale {
+      $family-stops: $greyscale-stops;
+    }
+    $refs: ();
+    @for $i from 1 through 6 {
+      --gradient-#{$family}-#{$i}: #{gradient-stop-colour($family, list.nth($family-stops, $i))};
+      $refs: list.append($refs, var(--gradient-#{$family}-#{$i}), comma);
+    }
+    // Declared beside its stops, never once at :root: a custom property built from others is resolved where it is
+    // declared, so a gradient declared only at :root would keep the :root theme's stops inside a [data-theme] subtree.
+    --gradient-#{$family}: linear-gradient(#{variables.$gradient-angle}, #{$refs});
+  }
+}
+
 @mixin theme-light {
   color-scheme: light;
 
@@ -169,10 +216,25 @@
   --accent: var(--color-primary);
   --accent-hover: var(--color-primary-300);
   --accent-contrast: var(--color-white);
-  --danger: var(--color-danger);
-  --success: var(--color-success);
-  --warning: var(--color-warning);
-  --info: var(--color-info);
+  // A WORD YOU CAN CLICK (a link, a text action) is told apart by colour alone, so its colour must contrast 4.5:1
+  // with the page (WCAG 1.4.3) AND 3:1 with the text around it (WCAG 1.4.1). --accent is 3.93:1 on white; this is
+  // 4.64:1 on white and 4.12:1 against --foreground. Hover darkens.
+  --link: var(--color-primary-400);
+  --link-hover: var(--color-primary-500);
+  // Shade, then hover. White text on each fill: secondary-400 4.58:1, tertiary-400 4.56:1; the status families' 500
+  // 5.18–6.05:1. The status families were their default (400) shade, 3.42–4.00:1 with white text and as text on the
+  // white page — under the 4.5:1 that text needs — so a status message and a danger button both take the 500. Hover
+  // lightens, as --accent-hover does.
+  @include family-roles((
+    secondary: (400, 300),
+    tertiary: (400, 300),
+    success: (500, 400),
+    warning: (500, 400),
+    danger: (500, 400),
+    info: (500, 400),
+  ), var(--color-white));
+  // The light end at hover, the family's darker half at rest (the gradient buttons had these, compiled).
+  @include gradient-roles((100, 200, 300, 400, 500, 600), (200, 400, 600, 800, 1000, 1200));
 
   --focus-ring: var(--color-primary-300);
   --shadow: var(--shadow-md);
@@ -190,11 +252,23 @@
   --accent: var(--color-primary-200);
   --accent-hover: var(--color-primary-100);
   --accent-contrast: var(--color-greyscale-1100);
-  // status colours lift to a lighter shade so they read on the dark surface
-  --danger: var(--color-danger-300);
-  --success: var(--color-success-300);
-  --warning: var(--color-warning-300);
-  --info: var(--color-info-300);
+  // A word you can click (see theme-light). --accent here is 1.86:1 against --foreground, too close to the text it
+  // sits in to be told apart. No step of the primary scale passes both tests on this background, so the step is
+  // stated: 3.20:1 against --foreground, 5.33:1 on --background, 4.59:1 on --surface. Hover lightens.
+  --link: oklch(62% 0.15 243);
+  --link-hover: var(--color-primary-300);
+  // A lighter shade, so each reads on the dark page, and a lighter one again on hover, as --accent does. The dark text on
+  // each fill (greyscale-1100) is 8.97–10.55:1; as text on --background, 8.21–9.66:1.
+  @include family-roles((
+    secondary: (200, 100),
+    tertiary: (200, 100),
+    success: (300, 200),
+    warning: (300, 200),
+    danger: (300, 200),
+    info: (300, 200),
+  ), var(--color-greyscale-1100));
+  // The light half of each family, lightening on hover: the light theme's 400–600 at rest was a dark fill on a dark page.
+  @include gradient-roles((100, (100 200), 200, (200 300), 300, (300 400)), (white, (white 100), 100, (100 200), 200, 300));
 
   --focus-ring: var(--color-primary-200);
   --shadow: var(--shadow-md);

@@ -213,10 +213,9 @@ These changed vs. the source app during extraction:
 - `cleanClasses` was copied from the app's `global.helpers` into
   `components/src/utils/clean-classes.ts`.
 
-Known latent quirk carried over faithfully: the greyscale button-icon gradient
-references `stop-color-grey-*` classes, but linear-gradient generates
-`stop-color-greyscale-*`. Primary/secondary/tertiary gradients work; greyscale
-icon gradient is a pre-existing no-op. Left as-is intentionally.
+The greyscale button-icon gradient used to be a no-op (it named `stop-color-grey-*`
+classes that were never generated). Every icon gradient now reads the theme's
+gradient stops, greyscale included (ADR-0008).
 
 ## Config notes
 
@@ -297,11 +296,10 @@ both green, committed on `main`):
   Palette moved to **OKLCH**; a **system/status** color family added (success/warning/
   danger/info); the client-named `ac` family renamed to `custom`; superseded
   `*Transparent` families removed (use `color-mix`). Consumed by `sales-platform/web`.
-- ✅ **Button primary and greyscale variants migrated to tokens** (incremental audit-on-intake) —
-  primary themes via `--accent`/`--accent-contrast`; greyscale (solid, outline, text) is
-  `--foreground`, the solid one with `--background` as its text; each hover a `color-mix`.
-  Secondary, tertiary, the gradients and Microsoft still read the palette and migrate as
-  they're adopted.
+- ✅ **Every Button variant reads the theme (ADR-0008)** — brand (primary, secondary, tertiary),
+  neutral (greyscale: `--foreground`), meaning (success, info, warning, danger); each family's
+  `--<family>`/`-hover`/`-contrast` roles and six gradient stops in both themes. Microsoft keeps
+  its own colours.
 
 **Not done yet — likely next steps, roughly in priority order:**
 

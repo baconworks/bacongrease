@@ -1,71 +1,17 @@
-import { LinearGradientStop } from "../../linear-gradient/linear-gradient.component";
+import type { LinearGradientStop } from "../../linear-gradient/linear-gradient.component";
+import type { ButtonVariant } from "../types/button.types";
 
 /**
- * This object configures the gradient variants for the button icon. SVG gradients
- * can't be set as backgrounds and animated like css linear-gradients. Instead,
- * the color stops can be targeted with css classes and animated that way.
+ * The stops of a Button's icon gradient. SVG gradients can't be set as backgrounds and animated like CSS
+ * linear-gradients, so the icon's stops are swapped on hover instead, and each stop's class reads a theme role.
  *
- * Here, there is an array of stop-color classes from the LinearGradient stylesheet
- * for each variant and a corresponding hover variant. The color classes map to the
- * global color families defined in the global color variables stylesheet.
- *
- * Having a button-icon-specific configuration allows for granular control of the
- * icon gradient to ensure it displays uniformly with the button gradient for
- * each variant.
+ * A button's CSS gradient and its icon read the same six stops, `--gradient-<variant>-1` … `-6` (styles/_tokens): the
+ * button shows stops 4–6 at rest and slides to 1–3 on hover, so the icon takes 4–6 at rest and 1–3 on hover, and the
+ * two agree in either theme. The Microsoft sign-in buttons have no gradient, so no icon gradient either.
  */
-export const buttonIconGradientVariants: {
-  [ variant: string ]: LinearGradientStop[]
-} = {
-  primary: [
-    { colorClass: 'stop-color-primary-400' },
-    { colorClass: 'stop-color-primary-500' },
-    { colorClass: 'stop-color-primary-600' },
-  ],
-  primaryHover: [
-    { colorClass: 'stop-color-primary-100' },
-    { colorClass: 'stop-color-primary-200' },
-    { colorClass: 'stop-color-primary-300' },
-  ],
-  secondary: [
-    { colorClass: 'stop-color-secondary-400' },
-    { colorClass: 'stop-color-secondary-500' },
-    { colorClass: 'stop-color-secondary-600' },
-  ],
-  secondaryHover: [
-    { colorClass: 'stop-color-secondary-100' },
-    { colorClass: 'stop-color-secondary-200' },
-    { colorClass: 'stop-color-secondary-300' },
-  ],
-  tertiary: [
-    { colorClass: 'stop-color-tertiary-400' },
-    { colorClass: 'stop-color-tertiary-500' },
-    { colorClass: 'stop-color-tertiary-600' },
-  ],
-  tertiaryHover: [
-    { colorClass: 'stop-color-tertiary-100' },
-    { colorClass: 'stop-color-tertiary-200' },
-    { colorClass: 'stop-color-tertiary-300' },
-  ],
-  greyscale: [
-    { colorClass: 'stop-color-grey-100' },
-    { colorClass: 'stop-color-grey-200' },
-    { colorClass: 'stop-color-grey-300' },
-    { colorClass: 'stop-color-grey-400' },
-    { colorClass: 'stop-color-grey-500' },
-    { colorClass: 'stop-color-grey-600' },
-    { colorClass: 'stop-color-grey-700' },
-    { colorClass: 'stop-color-grey-800' },
-    { colorClass: 'stop-color-grey-900' },
-    { colorClass: 'stop-color-grey-1000' },
-    { colorClass: 'stop-color-grey-1100' },
-    { colorClass: 'stop-color-grey-1200' },
-  ],
-  greyscaleHover: [
-    { colorClass: 'stop-color-grey-100' },
-    { colorClass: 'stop-color-grey-200' },
-    { colorClass: 'stop-color-grey-300' },
-    { colorClass: 'stop-color-grey-400' },
-    { colorClass: 'stop-color-grey-500' },
-    { colorClass: 'stop-color-grey-600' },
-  ],
-}
+export const buttonIconGradient = ( variant: ButtonVariant, hover: boolean ): LinearGradientStop[] | undefined => {
+  if ( variant.startsWith( 'microsoft' ) ) return undefined;
+
+  const stops = hover ? [ 1, 2, 3 ] : [ 4, 5, 6 ];
+  return stops.map( ( stop ) => ( { colorClass: `stop-color-gradient-${ variant }-${ stop }` } ) );
+};

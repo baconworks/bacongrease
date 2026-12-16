@@ -10,24 +10,26 @@
 // from the bare `a` reset so navigable fields read as clearly clickable. Uses the
 // semantic accent token, so it follows the theme and any app override.
 .text-link {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+  color: var(--link);
+  text-decoration: none;          // colour says it can be clicked, not an underline (Bringhurst: underlining is a typewriter habit)
   font-weight: 500;
   cursor: pointer;
+  transition: color 120ms ease;
 
-  &:hover,
+  &:hover {
+    color: var(--link-hover);
+  }
+
   &:focus-visible {
-    text-decoration-thickness: 2px;
-    color: var(--accent);
-    opacity: 0.85;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
 // Tabular figures — equal-width digits so columns of numbers line up (amounts, box office, dates).
 // Pair with --font-mono where a fully monospaced treatment is wanted.
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;   // lining named too: a face whose default is old-style may have no tabular old-style set
   font-feature-settings: 'tnum' 1;
 }
 
@@ -38,7 +40,7 @@
 
 // set background to themed gradients
 .bg-gradient-greyscale {
-  background: variables.$gradient-greyscale-linear;
+  background: var(--gradient-greyscale);
 }
 
 .bg-gradient-blue-to-purple {

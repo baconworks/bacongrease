@@ -17,7 +17,7 @@ import { cleanClasses } from "../utils/clean-classes";
 import "./button.styles.scss";
 
 // data
-import { buttonIconGradientVariants } from "./data/button.gradients";
+import { buttonIconGradient } from "./data/button.gradients";
 
 // types
 import type { ButtonProps } from "./types/button.types";
@@ -42,9 +42,8 @@ const Button = ({
 }: ButtonProps) => {
   // icon gradient state
   const [ iconGradient, setIconGradient ] = useState(false);
-  const [ gradientStops, setGradientStops ] = useState(
-    buttonIconGradientVariants[variant]
-  );
+  const [ hovered, setHovered ] = useState(false);
+  const gradientStops = buttonIconGradient( variant, hovered );
 
   // stable, unique id for the icon gradient (SSR-safe)
   const gradientId = useId();
@@ -77,17 +76,13 @@ const Button = ({
   const handleMouseEnter: MouseEventHandler<HTMLButtonElement> = ( event ) => {
     onMouseEnter?.( event );
     if (!iconGradient) return;
-    setGradientStops(
-      buttonIconGradientVariants[variant + 'Hover']
-    );
+    setHovered(true);
   };
 
   const handleMouseLeave: MouseEventHandler<HTMLButtonElement> = ( event ) => {
     onMouseLeave?.( event );
     if (!iconGradient) return;
-    setGradientStops(
-      buttonIconGradientVariants[variant]
-    );
+    setHovered(false);
   };
 
   return (
@@ -103,7 +98,7 @@ const Button = ({
       { label }
       { ButtonIcon &&
           <Icon
-            gradientOptions={ iconGradient ?
+            gradientOptions={ iconGradient && gradientStops ?
               {
                 id: `button-icon-${ gradientId }`,
                 gradientStops: gradientStops,

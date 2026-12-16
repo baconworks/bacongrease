@@ -30,7 +30,9 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
 
 /**
   * Variants set the color and gradient for the button and map to SCSS class modifiers in the button
-  * stylesheet. A string-literal union (not an enum) so a consumer just writes `variant="primary"` —
+  * stylesheet. Primary, secondary and tertiary are the theme's three brand colours; greyscale is its text colour, the
+  * neutral act (Cancel); success, info, warning and danger carry their meaning — danger for an act that destroys
+  * something, warning for one with a consequence to read first. Every one reads the theme (ADR-0008). A string-literal union (not an enum) so a consumer just writes `variant="primary"` —
   * no second import. `buttonVariants` is the runtime list (for iterating, e.g. Storybook controls).
 */
 export const buttonVariants = [
@@ -38,6 +40,10 @@ export const buttonVariants = [
   'secondary',
   'tertiary',
   'greyscale',
+  'success',
+  'info',
+  'warning',
+  'danger',
   'microsoft-dark',
   'microsoft-light',
 ] as const;

@@ -1,8 +1,16 @@
+@use 'sass:color';
 @use './button.variables' as buttonVariables;
 @use './button.mixins' as buttonMixins;
+@use 'variables' as globalVariables;
 @use 'mixins' as globalMixins;
 
+$_timing: buttonVariables.$button-transition-timing;
+$_function: buttonVariables.$button-transition-function;
+
 // BUTTON STYLES
+// ONE SET OF RULES, EVERY VARIANT. A variant only says which colours it is (setButtonColours, below); the solid, outline,
+// text and gradient styles here read those colours, so a new variant is one line and every style works for it at once.
+// The colours are theme roles, so every variant follows a theme switch and a tenant's palette (ADR-0008).
 .button {
   cursor: pointer;
   // positioning
@@ -22,8 +30,21 @@
   border: buttonVariables.$button-border;
   border-radius: buttonVariables.$button-border-radius;
 
-  // color
-  color: buttonVariables.$button-text-color;
+  // type
+  font-family: inherit;
+  font-weight: inherit;
+
+  // color — the solid button. Sass timings, not var() tokens: a var() timing in this transition did not apply and the
+  // hover snapped.
+  color: var(--button-on-fill);
+  background-color: var(--button-fill);
+  transition: color $_timing $_function,
+              background-color $_timing $_function,
+              border-color $_timing $_function;
+
+  &:hover:not(:disabled) {
+    background-color: var(--button-fill-hover);
+  }
 
   &:disabled,
   button[disabled] {
@@ -36,76 +57,81 @@
     width: auto;
   }
 
-  // VARIANT STYLES
-  // The solid primary variant is migrated to design tokens (theme-reactive): the brand accent
-  // background with its contrast text, lightening on hover via runtime color-mix — SCSS color.scale
-  // can't operate on a CSS variable. The other variants still read the palette directly and migrate
-  // on intake (ADR-0003).
+  // VARIANTS
+  // Primary is the theme's accent. Its outline and text read --link, the colour of a word you can click (ADR-0007).
   &--primary {
-    color: var(--accent-contrast);
-    background-color: var(--accent);
-    // The SAME timing as every other variant. This was 0.2s ease-out while the rest of the library ran at
-    // 0.5s ease-in-out, and against its neighbours the primary read as if it had no transition at all —
-    // ease-out front-loads, so it was ~70% of the way there in the first 85ms. It always did animate; it
-    // was just four times quicker than the button beside it. Sass variables, not var() tokens: a var()
-    // timing in this transition did not apply and the hover snapped (kept from the original note).
-    transition: background-color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function,
-                color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function;
+    @include buttonMixins.setButtonColours(
+      $fill: var(--accent),
+      $fillHover: var(--accent-hover),
+      $onFill: var(--accent-contrast),
+      $text: var(--link),
+      $textHover: var(--link-hover),
+      $gradient: var(--gradient-primary)
+    );
+  }
 
-    &:hover:not(:disabled) {
-      background-color: var(--accent-hover);
+  // The other brand families and the four with a meaning — success, warning, danger, info — read their own roles. Their
+  // outline and text deepen toward the page's text colour on hover, as --link-hover does: darker on a light page,
+  // lighter on a dark one.
+  @each $family in buttonVariables.$button-themed-variants {
+    &--#{$family} {
+      @include buttonMixins.setButtonColours(
+        $fill: var(--#{$family}),
+        $fillHover: var(--#{$family}-hover),
+        $onFill: var(--#{$family}-contrast),
+        $text: var(--#{$family}),
+        $textHover: color-mix(in oklch, var(--#{$family}) 70%, var(--foreground)),
+        $gradient: var(--gradient-#{$family})
+      );
     }
   }
 
-  &--secondary {
-    @include buttonMixins.setButtonVariant(
-      $backgroundColor: buttonVariables.$button-color-secondary
-    );
-  }
-
-  &--tertiary {
-    @include buttonMixins.setButtonVariant(
-      $backgroundColor: buttonVariables.$button-color-tertiary
-    );
-  }
-
-  // THE GREYSCALE VARIANTS ARE THE THEME'S OWN TEXT COLOUR (ADR-0003, migrated on intake). They read the palette's pure
-  // black, which a dark theme never changes — so on a dark page the outline's text and border, and the solid button's
-  // fill, were black on near-black and could not be seen (sales-platform, 2026-11-25: its wizard's Previous). Read as
-  // `--foreground` they are the page's text colour in either theme: the solid button is that colour with the page's
-  // background as its text; the outline and the text button are that colour alone.
-  //
-  // THE HOVER IS THE ONE THEY HAD: 40% of the way toward the page, as `color.scale($lightness: 40%)` moved black toward a
-  // white page — now `color-mix`, which reads a variable where `color.scale` cannot (the primary's rule above). On a dark
-  // page that is toward the dark. Whether a neutral hover should move toward the page at all is still open (handoff).
+  // GREYSCALE IS THE THEME'S OWN TEXT COLOUR — the neutral act (Cancel, Close). It read the palette's pure black, which a
+  // dark theme never changes, so on a dark page it could not be seen (sales-platform, 2026-11-25). The solid button is
+  // the text colour with the page's background as its text. Its hover is 40% of the way toward the page, as
+  // `color.scale($lightness: 40%)` moved black toward a white page; on a dark page that is toward the dark. Whether a
+  // neutral hover should move toward the page at all is still open (handoff).
   &--greyscale {
-    font-family: inherit;
-    font-weight: inherit;
-    color: var(--background);
-    background-color: var(--foreground);
-    transition: color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function,
-                background-color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function;
+    @include buttonMixins.setButtonColours(
+      $fill: var(--foreground),
+      $fillHover: color-mix(in oklch, var(--foreground) 60%, var(--background)),
+      $onFill: var(--background),
+      $text: var(--foreground),
+      $textHover: color-mix(in oklch, var(--foreground) 60%, var(--background)),
+      $gradient: var(--gradient-greyscale)
+    );
+  }
 
-    &:hover:not(:disabled) {
-      background-color: color-mix(in oklch, var(--foreground) 60%, var(--background));
-    }
+  // The Microsoft sign-in buttons are Microsoft's own colours, set by its brand guidelines, so no theme changes them.
+  // A gradient option has no Microsoft gradient: it shows the button's own colour.
+  &--microsoft-dark,
+  &--microsoft-light {
+    font-family: buttonVariables.$button-font-family-microsoft;
+    font-weight: buttonVariables.$button-font-weight-microsoft;
   }
 
   &--microsoft-dark {
-    @include buttonMixins.setButtonVariant(
-      $fontFamily: buttonVariables.$button-font-family-microsoft,
-      $fontWeight: buttonVariables.$button-font-weight-microsoft,
-      $color: buttonVariables.$button-color-microsoft-text-light,
-      $backgroundColor: buttonVariables.$button-color-microsoft-bg-dark
+    $fill: buttonVariables.$button-color-microsoft-bg-dark;
+    @include buttonMixins.setButtonColours(
+      $fill: $fill,
+      $fillHover: color.scale($fill, $lightness: globalVariables.$color-scale-lightness-md),
+      $onFill: buttonVariables.$button-color-microsoft-text-light,
+      $text: $fill,
+      $textHover: color.scale($fill, $lightness: globalVariables.$color-scale-lightness-md),
+      $gradient: linear-gradient($fill, $fill)
     );
   }
 
   &--microsoft-light {
-    @include buttonMixins.setButtonVariant(
-      $fontFamily: buttonVariables.$button-font-family-microsoft,
-      $fontWeight: buttonVariables.$button-font-weight-microsoft,
-      $color: buttonVariables.$button-color-microsoft-text-dark,
-      $backgroundColor: buttonVariables.$button-color-microsoft-bg-light
+    $fill: buttonVariables.$button-color-microsoft-bg-light;
+    $outline: buttonVariables.$button-color-microsoft-outline-light;
+    @include buttonMixins.setButtonColours(
+      $fill: $fill,
+      $fillHover: $fill,
+      $onFill: buttonVariables.$button-color-microsoft-text-dark,
+      $text: $outline,
+      $textHover: color.scale($outline, $lightness: globalVariables.$color-scale-lightness-md),
+      $gradient: linear-gradient($fill, $fill)
     );
   }
 
@@ -139,106 +165,64 @@
     text-shadow: buttonVariables.$button-shadow-text;
   }
 
-  // OUTLINE STYLES
-  &--primary.button--outline {
-    @include buttonMixins.setButtonOutlineStyles(buttonVariables.$button-color-primary);
-  }
-
-  &--secondary.button--outline {
-    @include buttonMixins.setButtonOutlineStyles(buttonVariables.$button-color-secondary);
-  }
-
-  &--tertiary.button--outline {
-    @include buttonMixins.setButtonOutlineStyles(buttonVariables.$button-color-tertiary);
-  }
-
-  &--greyscale.button--outline {
-    @include buttonMixins.setButtonOutlineStyles(var(--foreground), $hoverColor: color-mix(in oklch, var(--foreground) 60%, var(--background)));
-  }
-
-  &--microsoft-light.button--outline {
-    @include buttonMixins.setButtonOutlineStyles(
-      buttonVariables.$button-color-microsoft-outline-light
-    );
-  }
-
-  // GRADIENT STYLES
-  &--primary.button--gradient {
-    @include buttonMixins.setButtonGradientStyles(buttonVariables.$button-gradient-primary-linear);
-  }
-
-  &--secondary.button--gradient {
-    @include buttonMixins.setButtonGradientStyles(buttonVariables.$button-gradient-secondary-linear);
-  }
-
-  &--tertiary.button--gradient {
-    @include buttonMixins.setButtonGradientStyles(buttonVariables.$button-gradient-tertiary-linear);
-  }
-
-  &--greyscale.button--gradient {
-    @include buttonMixins.setButtonGradientStyles(buttonVariables.$button-gradient-greyscale-linear);
-  }
-
-  // OUTLINE W/GRADIENT STYLES
-  &--primary.button--outline.button--gradient {
-    @include buttonMixins.setButtonOutlineGradientStyles(buttonVariables.$button-gradient-primary-linear);
-  }
-
-  &--secondary.button--outline.button--gradient {
-    @include buttonMixins.setButtonOutlineGradientStyles(buttonVariables.$button-gradient-secondary-linear);
-  }
-
-  &--tertiary.button--outline.button--gradient {
-    @include buttonMixins.setButtonOutlineGradientStyles(buttonVariables.$button-gradient-tertiary-linear);
-  }
-
-  &--greyscale.button--outline.button--gradient {
-    @include buttonMixins.setButtonOutlineGradientStyles(buttonVariables.$button-gradient-greyscale-linear);
-  }
-
-  // TEXT AND TEXT WITH OUTLINES STYLES
-  &--primary.button--text,
-  &--primary.button--text.button--outline {
-    @include buttonMixins.setButtonTextStyles(buttonVariables.$button-color-primary);
-  }
-
-  &--secondary.button--text,
-  &--secondary.button--text.button--outline {
-    @include buttonMixins.setButtonTextStyles(buttonVariables.$button-color-secondary);
-  }
-
-  &--tertiary.button--text,
-  &--tertiary.button--text.button--outline {
-    @include buttonMixins.setButtonTextStyles(buttonVariables.$button-color-tertiary);
-  }
-
-  &--greyscale.button--text,
-  &--greyscale.button--text.button--outline {
-    color: var(--foreground);
+  // OUTLINE STYLES — the button's text colour as its text and its border, no fill.
+  &--outline {
+    $border-width: buttonVariables.$button-border-width;
     background: none;
-    border: none;
-    transition: color buttonVariables.$button-transition-timing buttonVariables.$button-transition-function;
+    color: var(--button-text);
+    border: $border-width solid var(--button-text);
+    // The base button has no border, so drawing one here would make an outlined button TALLER and WIDER than
+    // a filled one — 39px against 35px where the two sit side by side in a row. The border is taken out of the
+    // padding instead, so an outline is a change of look and never a change of size. (Bootstrap reserves a
+    // transparent border on every button for the same reason; taking it from the padding keeps the filled
+    // buttons, which are the common case, at exactly the size they already are.)
+    padding: calc(#{buttonVariables.$button-padding} - #{$border-width});
 
     &:hover:not(:disabled) {
-      color: color-mix(in oklch, var(--foreground) 60%, var(--background));
+      // The BACKGROUND stays out of it by design: an outline button is its outline and its text.
       background: none;
-      border: none;
+      color: var(--button-text-hover);
+      border-color: var(--button-text-hover);
     }
   }
 
-  &--primary.button--text.button--gradient {
-    @include buttonMixins.setButtonGradientTextStyles(buttonVariables.$button-gradient-primary-linear);
+  // GRADIENT STYLES
+  &--gradient {
+    @include buttonMixins.setButtonGradientStyles(var(--button-gradient));
   }
 
-  &--secondary.button--text.button--gradient {
-    @include buttonMixins.setButtonGradientTextStyles(buttonVariables.$button-gradient-secondary-linear);
+  // OUTLINE W/GRADIENT STYLES
+  &--outline.button--gradient {
+    @include buttonMixins.setButtonOutlineGradientStyles(var(--button-gradient));
   }
 
-  &--tertiary.button--text.button--gradient {
-    @include buttonMixins.setButtonGradientTextStyles(buttonVariables.$button-gradient-tertiary-linear);
+  // TEXT STYLES
+  // TEXT MODE is a word that acts — no chrome, so no padding or minimum width either: it sits in a line of text and
+  // takes that line's size, and the word itself is the target. Disabled reads as muted rather than faded. With the
+  // outline option too, it is still a text button.
+  &--text,
+  &--text.button--outline {
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    border-radius: 0;
+    color: var(--button-text);
+    background: none;
+    border: none;
+
+    &:hover:not(:disabled) {
+      color: var(--button-text-hover);
+      background: none;
+      border: none;
+    }
+
+    &:disabled {
+      color: var(--muted);
+      opacity: 1;
+    }
   }
 
-  &--greyscale.button--text.button--gradient {
-    @include buttonMixins.setButtonGradientTextStyles(buttonVariables.$button-gradient-greyscale-linear);
+  &--text.button--gradient {
+    @include buttonMixins.setButtonGradientTextStyles(var(--button-gradient));
   }
 }
