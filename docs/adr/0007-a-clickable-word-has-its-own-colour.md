@@ -1,5 +1,6 @@
 ---
 status: accepted
+revised-by: 0010
 date: 2026-12-15
 tags: [decision, tokens, components, accessibility]
 ---

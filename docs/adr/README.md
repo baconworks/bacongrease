@@ -131,3 +131,8 @@ tags: [decision]
   a Button with one size whose outline took its border out of a Sass padding and whose type was the browser's, we decided
   on a `small` style option with padding and border width as custom properties and the type at `--font-size-sm`, to
   achieve one footer height filled or outline, accepting that every Button's type moved to the scale at once.
+- **[0010 — A text button keeps the Button's size and a regular weight, and sits inline](./0010-a-text-button-keeps-the-buttons-size.md):**
+  Revises 0007. In the context of a dogfooding app moving 158 words that act onto the `text` Button, facing a text mode
+  that took the surrounding font and a Button that broke a line of text, we decided that text mode keeps the Button's
+  `--font-size-sm`, takes the regular weight and is `inline-flex`, to achieve one size and weight for every word that
+  acts wherever it sits, accepting that a text button matching a larger line is given its size by its caller.

@@ -213,15 +213,19 @@ $_function: buttonVariables.$button-transition-function;
   }
 
   // TEXT STYLES
-  // TEXT MODE is a word that acts — no chrome, so no padding or minimum width either: it sits in a line of text and
-  // takes that line's size, and the word itself is the target. Disabled reads as muted rather than faded. With the
+  // TEXT MODE is a word that acts — no chrome, so no padding or minimum width either, and the word itself is the target.
+  // It keeps the Button's own size from the scale, as every button does, and the regular weight, so a word that acts
+  // reads the same beside a heading as in a row (ADR-0010, revising ADR-0007's "takes that line's size": every word
+  // that acts in the dogfooding app is set small and regular, and a word inside a sentence is a link).
+  // Inline, so it sits in a line of text without breaking it. Disabled reads as muted rather than faded. With the
   // outline option too, it is still a text button.
   &--text,
   &--text.button--outline {
+    display: inline-flex;
     min-width: 0;
     padding: 0;
-    font: inherit;
     border-radius: 0;
+    font-weight: var(--font-weight-regular);
     color: var(--button-text);
     background: none;
     border: none;
