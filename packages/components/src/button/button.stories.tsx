@@ -15,7 +15,7 @@ const meta = {
     },
     styleOptions: {
       control: 'check',
-      options: [ 'circle', 'gradient', 'invert', 'outline', 'pill', 'reverse', 'shadow', 'text' ],
+      options: [ 'circle', 'gradient', 'invert', 'outline', 'pill', 'reverse', 'shadow', 'small', 'text' ],
     },
   },
   args: {
@@ -52,6 +52,17 @@ export const StyleOptions: Story = {
       <Button label="Text" styleOptions={ [ 'text' ] } />
       <Button label="Pill" styleOptions={ [ 'pill' ] } />
       <Button label="Shadow" styleOptions={ [ 'shadow' ] } />
+    </div>
+  ),
+};
+
+// SMALL — every variant and style at the small size; a solid and an outline side by side keep one height.
+export const Small: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+      <Button label="Cancel" variant="greyscale" styleOptions={ [ 'outline', 'small' ] } />
+      <Button label="Save" styleOptions={ [ 'small' ] } />
+      <Button label="Delete" variant="danger" styleOptions={ [ 'small' ] } />
     </div>
   ),
 };

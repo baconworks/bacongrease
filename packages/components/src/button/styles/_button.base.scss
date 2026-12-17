@@ -141,8 +141,9 @@ $_function: buttonVariables.$button-transition-function;
     );
   }
 
-  // SMALL — the quiet weight: a word in a thin frame, for the acts at the foot of a dialog, where the loudest thing should
-  // stay the content (the owner, 2026-09-16). Every variant and style works at this size.
+  // SMALL — the acts at the foot of a dialog and a card's own acts, where the loudest thing should stay the content: the
+  // size keeps them quiet, filled or outline (the dogfooding app's owner, 2026-12-16). Every variant and style works at
+  // this size (ADR-0009).
   &--small {
     --button-padding-block: #{buttonVariables.$button-padding-small-block};
     --button-padding-inline: #{buttonVariables.$button-padding-small-inline};
