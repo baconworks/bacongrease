@@ -126,3 +126,8 @@ tags: [decision]
   is a family's theme roles (brand: primary, secondary, tertiary; neutral: greyscale; meaning: success, info, warning,
   danger) with gradients as theme stops and the light status roles on the 500 shade, to achieve one theme-aware set of
   buttons, accepting that a new family needs its roles in both themes before it works.
+- **[0009 — A Button has a small size, and its type is on the scale](./0009-a-button-has-a-small-size.md):**
+  In the context of a dogfooding app with two footer weights (filled at full size and a hand-styled quiet button), facing
+  a Button with one size whose outline took its border out of a Sass padding and whose type was the browser's, we decided
+  on a `small` style option with padding and border width as custom properties and the type at `--font-size-sm`, to
+  achieve one footer height filled or outline, accepting that every Button's type moved to the scale at once.

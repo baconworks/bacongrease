@@ -58,6 +58,7 @@ export const buttonStyles = [
   'pill',
   'reverse',
   'shadow',
+  'small',
   'text',
 ] as const;
 

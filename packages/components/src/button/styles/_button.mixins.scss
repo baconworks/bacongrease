@@ -73,7 +73,7 @@
 */
 @mixin setButtonOutlineGradientStyles(
   $gradient,
-  $borderWidth: buttonVariables.$button-border-width,
+  $borderWidth: var(--button-border-width),
   $transitionTiming: buttonVariables.$button-transition-timing,
   $transitionFunction: buttonVariables.$button-transition-function
 ) {

@@ -1,6 +1,6 @@
 ---
 status: active
-date: 2026-11-26
+date: 2026-12-16
 tags: [meta, handoff]
 ---
 
@@ -28,7 +28,9 @@ primitives — button, dropdown, hamburger, icon, linear-gradient, link, modal, 
 spinner, plus the `cleanClasses` util). Storybook is the dev/dogfooding environment. Extracted from
 the ac-booking app; being generically re-proven.
 
-**Latest (2026-12-16, branch `headings-use-the-heading-font`, approved on screen and shipped to main) — every Button variant reads the
+**Latest (2026-12-16, branch `button-small-size`) — a Button has a `small` size (ADR-0009).** The app's owner ruled one footer: Cancel in outline, then the act filled, both small. `small` sets padding (`--space-1`/`--space-3`), a 1px border and `--radius-sm` through three custom properties (`--button-padding-block`, `--button-padding-inline`, `--button-border-width`), so the outline still takes its border out of the padding and a filled and an outline small button are one height (25px in the app). The Button's type is now `--font-size-sm` at every size (was the browser's 13.33px). A `Small` story shows it. The app's `ConfirmButton`/`CancelButton` are its only callers.
+
+**Before — (2026-12-16, branch `headings-use-the-heading-font`, approved on screen and shipped to main) — every Button variant reads the
 theme, and danger, warning, success and info exist (ADR-0008).** His ruling: variants are purpose as well as brand — keep the three
 brand families (a tenant sets them later), add the four with a meaning, greyscale is the neutral act, and gradients
 follow the theme too. Each family has `--<family>`, `--<family>-hover`, `--<family>-contrast` in both themes (primary
