@@ -56,6 +56,15 @@ export const StyleOptions: Story = {
   ),
 };
 
+// TEXT — a word that acts, inside a line of text: the Button's own size, inline, the line unbroken.
+export const TextInALine: Story = {
+  render: () => (
+    <p style={{ margin: 0 }}>
+      Payment Terms <Button label="Edit" styleOptions={ [ 'text' ] } /> · <Button label="Remove" variant="danger" styleOptions={ [ 'text' ] } />
+    </p>
+  ),
+};
+
 // SMALL — every variant and style at the small size; a solid and an outline side by side keep one height.
 export const Small: Story = {
   render: () => (
