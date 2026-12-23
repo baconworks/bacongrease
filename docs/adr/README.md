@@ -136,3 +136,8 @@ tags: [decision]
   that took the surrounding font and a Button that broke a line of text, we decided that text mode keeps the Button's
   `--font-size-sm`, takes the regular weight and is `inline-flex`, to achieve one size and weight for every word that
   acts wherever it sits, accepting that a text button matching a larger line is given its size by its caller.
+- **[0011 — A form control takes the type around it](./0011-a-control-takes-the-type-around-it.md):**
+  In the context of browsers setting form controls in Arial at 13.33px, facing components that never undid it and a Button
+  that stated no line height, we decided on `font: inherit` for controls in the base and `line-height: normal` on the
+  Button, to achieve one typeface on a page with nothing written per control and no Button changing height, accepting
+  that a control stating no size or height takes its parent's.

@@ -39,6 +39,7 @@ $_function: buttonVariables.$button-transition-function;
   font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: inherit;
+  line-height: normal;   // the font's own: the base's `font: inherit` (ADR-0011) would bring the page's 1.5 and make every Button taller
 
   // color — the solid button. Sass timings, not var() tokens: a var() timing in this transition did not apply and the
   // hover snapped.
