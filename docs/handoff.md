@@ -28,7 +28,9 @@ primitives — button, dropdown, hamburger, icon, linear-gradient, link, modal, 
 spinner, plus the `cleanClasses` util). Storybook is the dev/dogfooding environment. Extracted from
 the ac-booking app; being generically re-proven.
 
-**Latest (2026-12-16, branch `text-button-small-size`) — a text button keeps the Button's size and a regular weight, and sits inline (ADR-0010, revising ADR-0007).** Text mode no longer takes the surrounding font (`font: inherit` gone): it reads `--font-size-sm` like every Button and `--font-weight-regular`, and is `inline-flex` so it sits in a line. The app moves its ~200 hand-drawn words that act onto it.
+**Latest (2026-12-22, branch `form-controls-take-the-pages-font`, approved on screen in the app) — a form control takes the type around it (ADR-0011).** The base sets `font: inherit` on `button, input, select, textarea`; the Button states `line-height: normal`, so no Button changes height.
+
+**Before — (2026-12-16, branch `text-button-small-size`) — a text button keeps the Button's size and a regular weight, and sits inline (ADR-0010, revising ADR-0007).** Text mode no longer takes the surrounding font (`font: inherit` gone): it reads `--font-size-sm` like every Button and `--font-weight-regular`, and is `inline-flex` so it sits in a line. The app moves its ~200 hand-drawn words that act onto it.
 
 **Before — Latest (2026-12-16, branch `button-small-size`) — a Button has a `small` size (ADR-0009).** The app's owner ruled one footer: Cancel in outline, then the act filled, both small. `small` sets padding (`--space-1`/`--space-3`), a 1px border and `--radius-sm` through three custom properties (`--button-padding-block`, `--button-padding-inline`, `--button-border-width`), so the outline still takes its border out of the padding and a filled and an outline small button are one height (25px in the app). The Button's type is now `--font-size-sm` at every size (was the browser's 13.33px). A `Small` story shows it. The app's `ConfirmButton`/`CancelButton` are its only callers.
 

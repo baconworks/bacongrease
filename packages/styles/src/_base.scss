@@ -73,6 +73,12 @@ input {
   margin: 0;
 }
 
+// The browser gives form controls its own font (Arial at 13.33px) instead of the page's. A control takes the type of the
+// text around it, and a component sets only what differs (ADR-0011).
+button, input, select, textarea {
+  font: inherit;
+}
+
 // Accessibility: honour a reduced-motion preference — collapse animation/transition to near-instant.
 @media (prefers-reduced-motion: reduce) {
   *,
