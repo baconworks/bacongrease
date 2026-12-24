@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 
 /**
@@ -6,6 +6,8 @@ import type { IconType } from 'react-icons';
  * pass an icon, set the text, and set the variant and style options.
 */
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
+  /** Anything beside the label — a count, a second icon. Most buttons need only `label` and `icon`. */
+  children?: ReactNode;
   /** Optional className allowing user to customize the button style */
   className?: string;
   /**
@@ -52,6 +54,7 @@ export type ButtonVariant = typeof buttonVariants[number];
 
 export const buttonStyles = [
   'circle',
+  'control',
   'gradient',
   'invert',
   'outline',

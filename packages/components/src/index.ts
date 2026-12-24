@@ -7,6 +7,7 @@ export { default as Header } from './header/header.component';
 export { default as Icon } from './icon/icon.component';
 export { default as LinearGradient } from './linear-gradient/linear-gradient.component';
 export { default as Link } from './link/link.component';
+export { default as MenuButton } from './menu-button/menu-button.component';
 export { default as Modal } from './modal/modal.component';
 export { default as SideDrop } from './side-drop/side-drop.component';
 export { default as Sidenav } from './sidenav/sidenav.component';
@@ -24,6 +25,7 @@ export type {
   LinearGradientStop
 } from './linear-gradient/linear-gradient.component';
 export type { LinkProps } from './link/link.component';
+export type { MenuButtonProps } from './menu-button/menu-button.component';
 export type { SideNavProps, SideNavLinkData } from './sidenav/sidenav.component';
 
 // helpers

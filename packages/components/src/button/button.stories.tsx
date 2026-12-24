@@ -15,7 +15,7 @@ const meta = {
     },
     styleOptions: {
       control: 'check',
-      options: [ 'circle', 'gradient', 'invert', 'outline', 'pill', 'reverse', 'shadow', 'small', 'text' ],
+      options: [ 'circle', 'control', 'gradient', 'invert', 'outline', 'pill', 'reverse', 'shadow', 'small', 'text' ],
     },
   },
   args: {

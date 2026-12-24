@@ -1,0 +1,17 @@
+// The button itself is `Button`'s `control` style; this is only what stands inside it.
+.menu-button {
+  &_icon { font-size: 1.3rem; }
+  &_chevron { font-size: 1.2rem; }
+
+  &_count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    padding: 0 0.4rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    line-height: 1;
+  }
+}

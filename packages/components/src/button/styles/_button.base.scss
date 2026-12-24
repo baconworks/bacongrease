@@ -23,12 +23,15 @@ $_function: buttonVariables.$button-transition-function;
   // sizing
   min-width: buttonVariables.$button-min-width;
 
-  // spacing — two custom properties, so a size option sets them (and the border width) and the outline style below still takes its border out
-  // of whichever padding the button has.
-  --button-padding-block: #{buttonVariables.$button-padding};
+  // THE HEIGHT IS THE FIELDS' OWN TOKEN, never padding: every button and every field in a row is one height, set in one
+  // place (ADR-0012). A minimum, so a label that wraps grows the button instead of spilling out of it.
+  min-block-size: var(--control-height-md);
+
+  // spacing — custom properties, so a size option sets them and the outline style below still takes its border out of
+  // whichever padding the button has.
   --button-padding-inline: #{buttonVariables.$button-padding};
   --button-border-width: #{buttonVariables.$button-border-width};
-  padding: var(--button-padding-block) var(--button-padding-inline);
+  padding: 0 var(--button-padding-inline);
 
   // border
   border: buttonVariables.$button-border;
@@ -146,10 +149,32 @@ $_function: buttonVariables.$button-transition-function;
   // size keeps them quiet, filled or outline (the dogfooding app's owner, 2026-12-16). Every variant and style works at
   // this size (ADR-0009).
   &--small {
-    --button-padding-block: #{buttonVariables.$button-padding-small-block};
+    min-block-size: var(--control-height-sm);
     --button-padding-inline: #{buttonVariables.$button-padding-small-inline};
-    --button-border-width: #{buttonVariables.$button-border-width-small};
-    border-radius: buttonVariables.$button-border-radius-small;
+  }
+
+  // CONTROL — a button that stands in a row of fields (Filters beside a search box): a field's height, border, corners
+  // and background, so the row reads as one set of controls.
+  &--control {
+    --button-padding-inline: var(--space-3);
+    min-width: 0;
+    gap: var(--space-2);
+    border: var(--button-border-width) solid var(--border);
+    font-weight: var(--font-weight-regular);
+    color: var(--foreground);
+    background: var(--surface);
+
+    &:hover:not(:disabled) { background: var(--surface-muted); }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    // held on — Edit while editing, Show Hidden while shown
+    &[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: color-mix(in oklch, var(--accent) 16%, var(--background));
+      color: var(--accent);
+    }
+
+    .icon { inline-size: 1em; block-size: 1em; flex: none; }
   }
 
   // CIRCLE STYLES
@@ -188,12 +213,9 @@ $_function: buttonVariables.$button-transition-function;
     background: none;
     color: var(--button-text);
     border: $border-width solid var(--button-text);
-    // The base button has no border, so drawing one here would make an outlined button TALLER and WIDER than
-    // a filled one — 39px against 35px where the two sit side by side in a row. The border is taken out of the
-    // padding instead, so an outline is a change of look and never a change of size. (Bootstrap reserves a
-    // transparent border on every button for the same reason; taking it from the padding keeps the filled
-    // buttons, which are the common case, at exactly the size they already are.)
-    padding: calc(var(--button-padding-block) - #{$border-width}) calc(var(--button-padding-inline) - #{$border-width});
+    // The base button has no border, so drawing one here would make an outlined button WIDER than a filled one. The border
+    // is taken out of the padding instead, so an outline is a change of look and never a change of size.
+    padding-inline: calc(var(--button-padding-inline) - #{$border-width});
 
     &:hover:not(:disabled) {
       // The BACKGROUND stays out of it by design: an outline button is its outline and its text.
@@ -224,6 +246,7 @@ $_function: buttonVariables.$button-transition-function;
   &--text.button--outline {
     display: inline-flex;
     min-width: 0;
+    min-block-size: 0;
     padding: 0;
     border-radius: 0;
     font-weight: var(--font-weight-regular);
