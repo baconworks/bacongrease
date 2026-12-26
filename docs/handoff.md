@@ -1,6 +1,6 @@
 ---
 status: active
-date: 2026-12-16
+date: 2026-12-25
 tags: [meta, handoff]
 ---
 
@@ -28,7 +28,9 @@ primitives — button, dropdown, hamburger, icon, linear-gradient, link, modal, 
 spinner, plus the `cleanClasses` util). Storybook is the dev/dogfooding environment. Extracted from
 the ac-booking app; being generically re-proven.
 
-**Latest (2026-12-22, branch `form-controls-take-the-pages-font`, approved on screen in the app) — a form control takes the type around it (ADR-0011).** The base sets `font: inherit` on `button, input, select, textarea`; the Button states `line-height: normal`, so no Button changes height.
+**Latest (2026-12-25, branch `a-control-button`, approved on screen in the app) — a button is one of the fields' two heights (ADR-0012).** `--control-height-md` 32px and `-sm` 24px are read by fields and buttons; `-lg` is gone. One 1px border and one corner on every Button. New: the `control` style option, `MenuButton`, and `children` on Button.
+
+**Before — (2026-12-22, branch `form-controls-take-the-pages-font`, approved on screen in the app) — a form control takes the type around it (ADR-0011).** The base sets `font: inherit` on `button, input, select, textarea`; the Button states `line-height: normal`, so no Button changes height.
 
 **Before — (2026-12-16, branch `text-button-small-size`) — a text button keeps the Button's size and a regular weight, and sits inline (ADR-0010, revising ADR-0007).** Text mode no longer takes the surrounding font (`font: inherit` gone): it reads `--font-size-sm` like every Button and `--font-weight-regular`, and is `inline-flex` so it sits in a line. The app moves its ~200 hand-drawn words that act onto it.
 

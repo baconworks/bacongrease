@@ -141,3 +141,8 @@ tags: [decision]
   that stated no line height, we decided on `font: inherit` for controls in the base and `line-height: normal` on the
   Button, to achieve one typeface on a page with nothing written per control and no Button changing height, accepting
   that a control stating no size or height takes its parent's.
+- **[0012 — A button is one of the fields' two heights, with one border and one corner](./0012-a-button-is-one-of-the-fields-two-heights.md):**
+  Revises 0009. In the context of buttons standing beside search boxes and selects, facing heights that came from padding
+  and an app styling its own to match, we decided on two control-height tokens read by fields and buttons alike, one 1px
+  border, one corner, a `control` style and a `MenuButton`, to achieve rows that line up from one setting, accepting that
+  every existing Button changed size at once.

@@ -1,5 +1,6 @@
 ---
 status: accepted
+revised-by: 0012
 date: 2026-12-16
 tags: [decision, components, tokens]
 ---
