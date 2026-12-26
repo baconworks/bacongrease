@@ -137,10 +137,9 @@
   --container: 100rem;
   --container-wide: 128rem;
 
-  // control sizing — shared heights so buttons/inputs line up
-  --control-height-sm: 3.2rem;
-  --control-height-md: 4rem;
-  --control-height-lg: 4.8rem;
+  // control heights — every field, and every button that stands in a row of fields. The one place a row's height is set.
+  --control-height-sm: 2.4rem;   // a dense card or a table row
+  --control-height-md: 3.2rem;   // a toolbar, a dialog, a form on its own
 
   // derived surfaces — computed from semantic roles via color-mix, so they re-resolve per theme:
   // a faint neutral fill (row hovers, chips) and subtle status tints (alert/banner backgrounds).

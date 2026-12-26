@@ -7,10 +7,9 @@ $button-transition-function: globalVariables.$transition-function-default;
 
 // border
 $button-border: none;
-$button-border-width: 2px;
-$button-border-width-small: 1px;
-$button-border-radius: 1rem;
-$button-border-radius-small: var(--radius-sm);
+// one thin border and one corner on every button, the fields' own (ADR-0012)
+$button-border-width: 1px;
+$button-border-radius: var(--radius-sm);
 
 // colors — every variant but primary, greyscale and the Microsoft pair reads its family's theme roles, `--<family>`,
 // `--<family>-hover` and `--<family>-contrast` (styles/_tokens), so this list is the whole of what adding one takes.
@@ -38,5 +37,4 @@ $button-pill-radius: 100rem;
 // spacing
 $button-gap: 1rem;
 $button-padding: 1rem;
-$button-padding-small-block: var(--space-1);
 $button-padding-small-inline: var(--space-3);

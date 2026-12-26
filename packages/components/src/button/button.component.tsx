@@ -28,6 +28,7 @@ import type { ButtonProps } from "./types/button.types";
   * It can accept an Icon as a prop and match the icon to its own style properties, including gradient.
 */
 const Button = ({
+  children,
   className,
   disabled,
   icon: ButtonIcon,
@@ -96,6 +97,7 @@ const Button = ({
       onMouseLeave={ handleMouseLeave }
     >
       { label }
+      { children }
       { ButtonIcon &&
           <Icon
             gradientOptions={ iconGradient && gradientStops ?
