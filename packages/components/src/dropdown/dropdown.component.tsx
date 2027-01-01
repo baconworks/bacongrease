@@ -84,8 +84,17 @@ const Dropdown = ({
     // Written back in the offsetParent's coordinates. Null offsetParent means a fixed-position ancestor,
     // where the viewport IS the coordinate system — so an offset of 0 is already right.
     const offsetParent = dropdown.offsetParent as HTMLElement | null;
-    const offsetParentLeft = offsetParent?.getBoundingClientRect().left ?? 0;
-    dropdown.style.left = `${ left - offsetParentLeft }px`;
+    const offsetParentRect = offsetParent?.getBoundingClientRect();
+    dropdown.style.left = `${ left - (offsetParentRect?.left ?? 0) }px`;
+
+    // UNDER THE TRIGGER, SET HERE rather than left to where the box happens to fall in the page. Left unset, an open box
+    // sat at its static place: under the trigger only when the trigger's wrapper was a block, and OVER it when the wrapper
+    // laid its children out in a row (the film's "+ Group", 2027-01-01). The `marginTop` then opens the gap for the caret.
+    // Opening upwards places itself from the caret's own rules and nothing uses it yet, so only `down` is set.
+    if (variant === 'down') {
+      const parentTop = offsetParentRect ? offsetParentRect.top + offsetParent!.clientTop - offsetParent!.scrollTop : 0;
+      dropdown.style.top = `${ targetRect.bottom - parentTop }px`;
+    }
 
     // THE CARET HOLDS ITS PLACE UNDER THE TRIGGER wherever the box ended up — that is what keeps the menu
     // pointing at the control that opened it once it has shifted to an edge. It is kept a caret's width in
@@ -97,7 +106,7 @@ const Dropdown = ({
       const maxCaretLeft = dropdownWidth - caretWidth * 2;
       caret.style.left = `${ Math.max(caretWidth, Math.min(wantedCaretLeft, maxCaretLeft)) }px`;
     }
-  }, [ open, targetRef, dropdownRef ]);
+  }, [ open, targetRef, dropdownRef, variant ]);
 
   // position dropdown on open
   useEffect(() => {
