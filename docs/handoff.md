@@ -1,6 +1,6 @@
 ---
 status: active
-date: 2026-12-25
+date: 2027-01-01
 tags: [meta, handoff]
 ---
 
@@ -24,11 +24,13 @@ yarn build         # build both packages to dist/
 ## Where we are
 
 A **Yarn 4 monorepo**: `@bacongrease/styles` (SCSS design system) + `@bacongrease/components` (React
-primitives — button, dropdown, hamburger, icon, linear-gradient, link, modal, side-drop, sidenav,
+primitives — button, chip, dropdown, hamburger, icon, icon-button, linear-gradient, link, menu-button, modal, side-drop, sidenav,
 spinner, plus the `cleanClasses` util). Storybook is the dev/dogfooding environment. Extracted from
 the ac-booking app; being generically re-proven.
 
-**Latest (2026-12-25, branch `a-control-button`, approved on screen in the app) — a button is one of the fields' two heights (ADR-0012).** `--control-height-md` 32px and `-sm` 24px are read by fields and buttons; `-lg` is gone. One 1px border and one corner on every Button. New: the `control` style option, `MenuButton`, and `children` on Button.
+**Latest (2027-01-01, branch `one-close-button`, approved on screen in the app) — one icon button, one dialog panel, one chip, and a menu that opens under its button (ADR-0013).** New: `IconButton` (sizes from the scale), `Chip` (`onRemove` for a ✕, `onClick` + `selected` to be pressed to pick). `Modal` takes `heading` (the panel, heading and ✕) and focuses its panel once it appears. `MenuButton` takes `small`. `Dropdown` sets its own top under its trigger.
+
+**Before — (2026-12-25, branch `a-control-button`, approved on screen in the app) — a button is one of the fields' two heights (ADR-0012).** `--control-height-md` 32px and `-sm` 24px are read by fields and buttons; `-lg` is gone. One 1px border and one corner on every Button. New: the `control` style option, `MenuButton`, and `children` on Button.
 
 **Before — (2026-12-22, branch `form-controls-take-the-pages-font`, approved on screen in the app) — a form control takes the type around it (ADR-0011).** The base sets `font: inherit` on `button, input, select, textarea`; the Button states `line-height: normal`, so no Button changes height.
 
