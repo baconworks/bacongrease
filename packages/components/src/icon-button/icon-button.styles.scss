@@ -1,15 +1,16 @@
 // The button is `Button`'s `text` style (no fill, no border, no padding); this makes it a square around one icon, muted
-// until pointed at. Two classes, so it wins over the text style's own colour.
+// until pointed at. Two classes, so it wins over the text style's own colour. Every size is a token: the icon is a size
+// from the type scale, the box the smaller fields' height or the icon with a space step around it.
 .button.icon-button {
   flex: none;
   align-self: center;   // an icon has no text baseline: in a row lined up by baseline it would sit high beside the words
-
   inline-size: var(--control-height-sm);
   block-size: var(--control-height-sm);
   border-radius: var(--radius-sm);
   color: var(--muted);
 
-  .icon { inline-size: 1.6rem; block-size: 1.6rem; }
+  // Beside a heading: the body type's size.
+  .icon { inline-size: var(--font-size-base); block-size: var(--font-size-base); }
 
   &:hover:not(:disabled) { color: var(--foreground); }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -17,10 +18,10 @@
 
 .button.icon-button--danger:hover:not(:disabled) { color: var(--danger); }
 
-// In a line of text, a chip or a field: the icon the size of small type, a little room around it.
+// In a line of text, a chip or a field: the small type's size, with the smallest space step around it.
 .button.icon-button--small {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: calc(var(--font-size-sm) + 2 * var(--space-1));
+  block-size: calc(var(--font-size-sm) + 2 * var(--space-1));
 
-  .icon { inline-size: 1.2rem; block-size: 1.2rem; }
+  .icon { inline-size: var(--font-size-sm); block-size: var(--font-size-sm); }
 }

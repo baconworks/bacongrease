@@ -21,7 +21,7 @@ export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' |
 
 /**
   * A button that is one icon and no words: the ✕ that closes a dialog, clears a field or removes a row. Muted until
-  * pointed at. Square, so a row of them lines up: the smaller fields' height beside a heading, smaller inside a line.
+  * pointed at. Square, so a row of them lines up: the smaller fields' height beside a heading (the icon the body type's size), the small type with a space step around it inside a line.
 */
 const IconButton = ({
   icon,
