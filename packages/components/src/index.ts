@@ -1,6 +1,7 @@
 // components
 export { default as AccountMenu } from './account-menu/account-menu.component';
 export { default as Button } from './button/button.component';
+export { default as Chip } from './chip/chip.component';
 export { default as Dropdown } from './dropdown/dropdown.component';
 export { default as Hamburger } from './hamburger/hamburger.component';
 export { default as Header } from './header/header.component';
@@ -19,6 +20,7 @@ export { default as ThemeToggle } from './theme-toggle/theme-toggle.component';
 export type { AccountUser } from './account-menu/account-menu.types';
 export type { ButtonProps, ButtonStyleOption, ButtonVariant } from './button/types/button.types';
 export { buttonStyles, buttonVariants } from './button/types/button.types';
+export type { ChipProps } from './chip/chip.component';
 export type { HamburgerProps } from './hamburger/hamburger.component';
 export type { IconProps } from './icon/icon.component';
 export type { IconButtonProps } from './icon-button/icon-button.component';

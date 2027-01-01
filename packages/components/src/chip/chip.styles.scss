@@ -1,0 +1,21 @@
+// The smaller fields' height, border and corner (ADR-0012), so a chip stands level with the field beside it. The ✕
+// brings its own space step around its icon, so the chip's end padding is only the border's width away from it.
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--control-height-sm);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  line-height: 1.2;
+  inline-size: fit-content;   // sized to its name, never stretched across a column of fields
+  max-inline-size: 100%;
+
+  &--removable { padding-inline-end: 0; }
+
+  &_name { min-inline-size: 0; overflow-wrap: anywhere; }
+}
