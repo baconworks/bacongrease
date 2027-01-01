@@ -146,3 +146,8 @@ tags: [decision]
   and an app styling its own to match, we decided on two control-height tokens read by fields and buttons alike, one 1px
   border, one corner, a `control` style and a `MenuButton`, to achieve rows that line up from one setting, accepting that
   every existing Button changed size at once.
+- **[0013 — One icon button, one dialog panel, one chip, and a menu that opens under its button](./0013-one-icon-button-one-dialog-panel-one-chip.md):**
+  In the context of an app drawing its own ✕s, dialog panels, chips and menu positions, facing dozens of near-copies that
+  drifted, we decided on `IconButton`, a `heading` on `Modal` that brings the panel, the heading, the ✕ and focus, one `Chip`
+  that removes or is pressed to pick, a `small` `MenuButton`, and a `Dropdown` that sets its own top, to achieve one look for
+  each from one place, accepting that every consumer changed look at once and a chip is either removable or pressable.

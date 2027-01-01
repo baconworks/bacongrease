@@ -25,8 +25,9 @@ bacongrease/
 │       └── src/
 │           ├── index.ts                        barrel (all exports)
 │           ├── utils/clean-classes.ts          BEM className helper (bundled)
-│           └── <component>/                     button icon linear-gradient
-│                                                spinner hamburger modal dropdown
+│           └── <component>/                     button icon icon-button chip
+│                                                linear-gradient spinner hamburger
+│                                                modal dropdown menu-button
 │                                                side-drop link sidenav
 ├── .storybook/       main.ts preview.ts preview-head.html
 ├── .yarnrc.yml  .nvmrc  tsconfig.base.json  tsconfig.json

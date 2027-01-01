@@ -16,3 +16,4 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const WithCount: Story = { args: { count: 3 } };
 export const Open: Story = { args: { open: true } };
+export const Small: Story = { args: { small: true } };
