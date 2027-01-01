@@ -1,6 +1,10 @@
 'use client'
 // types
-import { MouseEvent, useEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
+import { MouseEvent, useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { FaXmark } from "react-icons/fa6";
+
+// components
+import IconButton from "../icon-button/icon-button.component";
 
 // hooks
 import { createPortal } from "react-dom";
@@ -14,10 +18,16 @@ import './modal.styles.scss';
 interface ModalProps extends ComponentPropsWithoutRef<'div'> {
   open: boolean;
   onClose?: () => void;
+  /**
+   * The dialog's heading. Given one, the modal draws its panel: the heading, a ✕ that closes it (with `onClose`), and
+   * the children beneath. Without one, the children sit on the backdrop as they are.
+   */
+  heading?: ReactNode;
 };
 
-const Modal = ({ children, className, open = false, onClose, ...divProps }: ModalProps) => {
+const Modal = ({ children, className, heading, open = false, onClose, ...divProps }: ModalProps) => {
   const [ modalRoot, setModalRoot ] = useState<HTMLElement | null>(null);
+  const headingId = useId();
 
   // set modal root on mount — prefer a dedicated `#modal-root`, otherwise
   // fall back to <body> so the component works with no host-app markup.
@@ -78,7 +88,15 @@ const Modal = ({ children, className, open = false, onClose, ...divProps }: Moda
       { ...divProps }
     >
       <div className="modal_content">
-        { children }
+        { heading === undefined ? children : (
+          <div className="modal_panel" role="dialog" aria-modal="true" aria-labelledby={ headingId }>
+            <header className="modal_head">
+              <h2 className="modal_heading" id={ headingId }>{ heading }</h2>
+              { onClose && <IconButton icon={ FaXmark } label="Close" onClick={ onClose } /> }
+            </header>
+            { children }
+          </div>
+        ) }
       </div>
     </div>,
     modalRoot

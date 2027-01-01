@@ -21,3 +21,34 @@
     display: none;
   }
 }
+
+// THE PANEL, shown when the modal has a heading: the page's background, one border, the large corner, never taller than
+// the window (a long form scrolls inside it, so its heading and its acts are never off screen). 44rem wide; a dialog
+// whose rows need more sets `inline-size` on its own `.modal_panel`.
+.modal_panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  inline-size: min(44rem, 92vw);
+  max-block-size: 92vh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+// The heading and its ✕, on one line, the ✕ at the end.
+.modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal_heading {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}

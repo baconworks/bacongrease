@@ -42,3 +42,17 @@ export const Default: Story = {
     );
   },
 };
+
+export const WithHeading: Story = {
+  render: () => {
+    const [ open, setOpen ] = useState(false);
+    return (
+      <div style={{ padding: '4rem' }}>
+        <Button label="Open modal" onClick={ () => setOpen(true) } />
+        <Modal open={ open } onClose={ () => setOpen(false) } heading="Apply Cash">
+          <p>The heading, the ✕ and the panel are the modal's own.</p>
+        </Modal>
+      </div>
+    );
+  },
+};
