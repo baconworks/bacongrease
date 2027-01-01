@@ -11,11 +11,31 @@
   background: var(--surface);
   color: var(--foreground);
   font-size: var(--font-size-sm);
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
   inline-size: fit-content;   // sized to its name, never stretched across a column of fields
   max-inline-size: 100%;
 
   &--removable { padding-inline-end: 0; }
 
   &_name { min-inline-size: 0; overflow-wrap: anywhere; }
+}
+
+// PRESSED TO PICK: the same box as a button. The border takes the accent under the pointer; picked, the chip is the accent's
+// tint with the accent's border and words. The weight stays put, so picking one never widens it.
+.chip--pressable {
+  appearance: none;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+
+  &:hover:not(:disabled) { border-color: var(--accent); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  &:disabled { opacity: 0.5; cursor: default; }
+}
+
+.chip--selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
 }

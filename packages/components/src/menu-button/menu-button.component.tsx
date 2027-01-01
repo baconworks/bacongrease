@@ -18,6 +18,8 @@ export interface MenuButtonProps extends Omit<ButtonProps, 'children' | 'icon' |
   label: string;
   /** Whether the panel it opens is open. */
   open: boolean;
+  /** The smaller fields' height, for a row of smaller controls (a row of chips). */
+  small?: boolean;
 }
 
 /**
@@ -30,6 +32,7 @@ const MenuButton = ({
   icon: LeadingIcon,
   label,
   open,
+  small = false,
   type = 'button',
   ...buttonProps
 }: MenuButtonProps) => (
@@ -37,7 +40,7 @@ const MenuButton = ({
     aria-haspopup="true"
     { ...buttonProps }
     aria-expanded={ open }
-    styleOptions={ [ 'control' ] }
+    styleOptions={ small ? [ 'control', 'small' ] : [ 'control' ] }
     type={ type }
   >
     { LeadingIcon && <LeadingIcon aria-hidden="true" className="menu-button_icon" /> }
