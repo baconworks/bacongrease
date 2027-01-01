@@ -25,6 +25,11 @@
 // THE PANEL, shown when the modal has a heading: the page's background, one border, the large corner, never taller than
 // the window (a long form scrolls inside it, so its heading and its acts are never off screen). 44rem wide; a dialog
 // whose rows need more sets `inline-size` on its own `.modal_panel`.
+// Focused when the dialog appears (so Tab starts inside it), with no ring on the box itself: the ring belongs to the field or
+// button Tab reaches next.
+.modal_content:focus,
+.modal_panel:focus { outline: none; }
+
 .modal_panel {
   display: flex;
   flex-direction: column;

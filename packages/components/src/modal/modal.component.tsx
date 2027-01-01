@@ -28,12 +28,23 @@ interface ModalProps extends ComponentPropsWithoutRef<'div'> {
 const Modal = ({ children, className, heading, open = false, onClose, ...divProps }: ModalProps) => {
   const [ modalRoot, setModalRoot ] = useState<HTMLElement | null>(null);
   const headingId = useId();
+  const contentRef = useRef<HTMLDivElement>(null);
 
   // set modal root on mount — prefer a dedicated `#modal-root`, otherwise
   // fall back to <body> so the component works with no host-app markup.
   useEffect(() => {
     setModalRoot(document.getElementById('modal-root') ?? document.body);
   }, [])
+
+  // FOCUS GOES INTO THE DIALOG WHEN IT APPEARS, so Tab starts at its first field and a screen reader reads its heading. It
+  // has to be done here: the dialog is portaled a render after the Modal mounts, so a caller's own focus effect runs while
+  // there is nothing to focus (every term popup's did, and focus stayed on the page behind). A field inside that already took
+  // focus (`autoFocus`) keeps it; otherwise the panel itself takes it.
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!open || !content || content.contains(document.activeElement)) return;
+    (content.querySelector<HTMLElement>('.modal_panel') ?? content).focus();
+  }, [ open, modalRoot ]);
 
   // close modal on escape
   useEffect(() => {
@@ -87,9 +98,9 @@ const Modal = ({ children, className, heading, open = false, onClose, ...divProp
       }
       { ...divProps }
     >
-      <div className="modal_content">
+      <div className="modal_content" ref={ contentRef } tabIndex={ -1 }>
         { heading === undefined ? children : (
-          <div className="modal_panel" role="dialog" aria-modal="true" aria-labelledby={ headingId }>
+          <div className="modal_panel" role="dialog" aria-modal="true" aria-labelledby={ headingId } tabIndex={ -1 }>
             <header className="modal_head">
               <h2 className="modal_heading" id={ headingId }>{ heading }</h2>
               { onClose && <IconButton icon={ FaXmark } label="Close" onClick={ onClose } /> }
