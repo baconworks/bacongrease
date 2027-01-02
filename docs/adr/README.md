@@ -151,3 +151,8 @@ tags: [decision]
   drifted, we decided on `IconButton`, a `heading` on `Modal` that brings the panel, the heading, the ✕ and focus, one `Chip`
   that removes or is pressed to pick, a `small` `MenuButton`, and a `Dropdown` that sets its own top, to achieve one look for
   each from one place, accepting that every consumer changed look at once and a chip is either removable or pressable.
+- **[0014 — One expand arrow](./0014-one-expand-arrow.md):**
+  In the context of an app writing the show/hide arrow by hand about thirty times, facing twenty classes, three sizes and
+  arrows on either side of their names, we decided on `ExpandButton` — the words and the arrow as one button, or `iconOnly`
+  after the words — with one right-pointing chevron that turns down when open, to achieve one look and one accessible state
+  from one setting, accepting that every arrow changed size at once.

@@ -1,0 +1,54 @@
+// WITH WORDS: the words and the arrow are one button with none of a button's own look: it takes the font, weight and
+// colour of the line it sits in (a table heading, a tree row, a section title). It adds only the arrow, muted, and the
+// space step before it. The arrow is the small type's size, the same as the small icon button's, so both forms match.
+// The reset is inside `:where()`, which weighs nothing, so a caller's own class setting the words' weight, colour or
+// layout always wins, whichever stylesheet the page happens to load last.
+:where(.expand-button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.expand-button {
+  &_label { min-inline-size: 0; }
+
+  &_arrow {
+    flex: none;
+    inline-size: var(--font-size-sm);
+    block-size: var(--font-size-sm);
+    color: var(--muted);
+  }
+
+  &:hover:not(:disabled) .expand-button_arrow { color: var(--foreground); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  &:disabled { cursor: default; opacity: 0.5; }
+}
+
+// One arrow in both forms, pointing right; shown, it turns to point down.
+.expand-button_arrow,
+.expand-button-icon .icon {
+  transition: transform 0.12s ease;
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+.expand-button--open .expand-button_arrow,
+.expand-button-icon.expand-button--open .icon { transform: rotate(90deg); }
+
+// ONLY THE ARROW: the small icon button, whose box puts the small space step around its icon. Moved back by that step, the
+// arrow lands where the words form puts it — the caller's own gap from the words to the arrow itself, whether a margin or a
+// flex gap — while the box it is pressed in stays the icon button's. Moved, not given a negative margin: a caller's margin
+// would replace one, and the caller never sets an offset. In a line of text (a table heading) it rests on the words' middle,
+// not their baseline; in a row laid out by flex, the icon button's own `align-self` centres it.
+.button.expand-button-icon {
+  inset-inline-start: calc(-1 * var(--space-1));
+  vertical-align: middle;
+}
